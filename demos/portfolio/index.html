@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="azure">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industry Web Portfolio — Abdulrahman Awad</title>
+  <meta name="description" content="Browse a portfolio of modern website demos crafted for agencies, services, retail, fintech, healthcare, education, and more.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    body { background: radial-gradient(circle at top left, rgba(37,99,235,0.12), transparent 55%), var(--surface); }
+    .hero { padding: 6rem 0 4rem; }
+    .hero-content { display:grid; gap:1.5rem; max-width:680px; }
+    .pill { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:999px; border:1px solid var(--border); background:var(--surface-muted); font-weight:600; color:var(--primary); }
+    .grid { display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+    .card-preview { border-radius:var(--radius-lg); border:1px solid var(--border); background:var(--surface); box-shadow:var(--shadow-sm); overflow:hidden; display:grid; grid-template-rows:auto 1fr; transition:transform var(--transition-base), box-shadow var(--transition-base); }
+    .card-preview:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+    .card-preview img { aspect-ratio:16/10; object-fit:cover; width:100%; }
+    .card-preview__body { padding:1.5rem; display:grid; gap:1rem; }
+    .tag { display:inline-flex; align-items:center; gap:.35rem; padding:.35rem .75rem; border-radius:999px; background:var(--surface-muted); font-size:.85rem; font-weight:600; color:var(--primary); }
+    .actions { display:flex; flex-wrap:wrap; gap:.75rem; }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; }
+    .filter-bar button { border:none; padding:.6rem 1.1rem; border-radius:999px; background:var(--surface-muted); font-weight:600; cursor:pointer; transition:background var(--transition-base), color var(--transition-base); }
+    .filter-bar button.is-active { background:var(--primary); color:#fff; }
+  </style>
+</head>
+<body>
+  <header class="site-header" data-auto-hide="header">
+    <div class="site-header__inner">
+      <a class="back-link" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11.707 4.293a1 1 0 0 1 0 1.414L8.414 9H16a1 1 0 1 1 0 2H8.414l3.293 3.293a1 1 0 0 1-1.414 1.414l-5-5a1 1 0 0 1 0-1.414l5-5a1 1 0 0 1 1.414 0z"/></svg>
+        Back to homepage
+      </a>
+      <nav class="nav-group" aria-label="Portfolio filters">
+        <a href="#portfolio">Demos</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="theme-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle><span aria-hidden="true">🌗</span>Theme</button>
+        <select class="palette-picker" aria-label="Palette" data-palette-picker>
+          <option value="azure">Azure</option>
+          <option value="violet">Violet</option>
+          <option value="emerald">Emerald</option>
+          <option value="amber">Amber</option>
+          <option value="rose">Rose</option>
+        </select>
+        <select class="language-picker" aria-label="Language" data-language-picker>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container" style="display:grid; gap:2.5rem;">
+        <div class="hero-content">
+          <p class="pill">Industry-specific experiences</p>
+          <h1 style="font-size:clamp(2.7rem,4.8vw,3.8rem); margin:0;">A modern portfolio spanning service, product, and lifestyle brands.</h1>
+          <p style="color:var(--text-muted); font-size:1.1rem;">Each concept is built responsive-first with thoughtful storytelling, accessible interactions, and conversion-led copy — ready to tailor for clients across the UK and beyond.</p>
+          <div class="filter-bar" role="tablist" aria-label="Filter demos by industry">
+            <button class="is-active" type="button" data-filter="all">All</button>
+            <button type="button" data-filter="services">Services</button>
+            <button type="button" data-filter="retail">Retail</button>
+            <button type="button" data-filter="hospitality">Hospitality</button>
+            <button type="button" data-filter="finance">Finance</button>
+            <button type="button" data-filter="health">Health</button>
+            <button type="button" data-filter="education">Education</button>
+            <button type="button" data-filter="property">Property</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="portfolio" class="section" style="padding:4rem 0;">
+      <div class="container">
+        <div class="grid" data-portfolio-grid>
+          <article class="card-preview" data-category="services">
+            <img src="https://images.unsplash.com/photo-1523475472560-d2df97ec485c?auto=format&fit=crop&w=1200&q=80" alt="Digital agency team">
+            <div class="card-preview__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-size:1.4rem;">Creative Agency</h2>
+                <span class="tag">Services</span>
+              </div>
+              <p style="color:var(--text-muted);">Outcome-driven agency landing page with case studies, proof points, and lead funnels.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/demos/agency/">View demo</a>
+                <a class="btn btn-secondary" href="/demos/agency/">Project details</a>
+              </div>
+            </div>
+          </article>
+          <article class="card-preview" data-category="retail">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80" alt="Lifestyle retail products">
+            <div class="card-preview__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-size:1.4rem;">Lumina Market</h2>
+                <span class="tag">Retail</span>
+              </div>
+              <p style="color:var(--text-muted);">Immersive e-commerce concept with live product filtering, storytelling, and cart microinteractions.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/demos/online-store/">View demo</a>
+                <a class="btn btn-secondary" href="/demos/online-store/">Project details</a>
+              </div>
+            </div>
+          </article>
+          <article class="card-preview" data-category="hospitality">
+            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=80" alt="Fine dining table">
+            <div class="card-preview__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-size:1.4rem;">Artisan Kitchen</h2>
+                <span class="tag">Hospitality</span>
+              </div>
+              <p style="color:var(--text-muted);">Seasonal tasting experience with storytelling menus, provenance map, and reservation integrations.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/demos/restaurant/">View demo</a>
+                <a class="btn btn-secondary" href="/demos/restaurant/">Project details</a>
+              </div>
+            </div>
+          </article>
+          <article class="card-preview" data-category="services">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Consultant presenting">
+            <div class="card-preview__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-size:1.4rem;">Velocity Consulting</h2>
+                <span class="tag">B2B</span>
+              </div>
+              <p style="color:var(--text-muted);">Service business hub with transformation roadmap, ROI calculator, and thought leadership feed.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/demos/service-business/">View demo</a>
+                <a class="btn btn-secondary" href="/demos/service-business/">Project details</a>
+              </div>
+            </div>
+          </article>
+          <article class="card-preview" data-category="services">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80" alt="Personal brand portrait">
+            <div class="card-preview__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-size:1.4rem;">Personal Brand Hub</h2>
+                <span class="tag">Creator</span>
+              </div>
+              <p style="color:var(--text-muted);">High-impact portfolio for speakers and creators featuring content engines and event funnels.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/demos/personal-brand/">View demo</a>
+                <a class="btn btn-secondary" href="/demos/personal-brand/">Project details</a>
+              </div>
+            </div>
+          </article>
+          <article class="card-preview" data-category="health">
+            <img src="https://images.unsplash.com/photo-1580281657521-6cd12c7e68c8?auto=format&fit=crop&w=1200&q=80" alt="Healthcare team">
+            <div class="card-preview__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-size:1.4rem;">PulseCare Clinics</h2>
+                <span class="tag">Health</span>
+              </div>
+              <p style="color:var(--text-muted);">Integrated healthcare network with digital-first patient journeys and enterprise partnerships.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/demos/healthcare/">View demo</a>
+                <a class="btn btn-secondary" href="/demos/healthcare/">Project details</a>
+              </div>
+            </div>
+          </article>
+          <article class="card-preview" data-category="finance">
+            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" alt="Fintech dashboard">
+            <div class="card-preview__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-size:1.4rem;">NovaBank Platform</h2>
+                <span class="tag">Finance</span>
+              </div>
+              <p style="color:var(--text-muted);">Fintech suite for SMEs with modular banking, automation, and security storytelling.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/demos/fintech/">View demo</a>
+                <a class="btn btn-secondary" href="/demos/fintech/">Project details</a>
+              </div>
+            </div>
+          </article>
+          <article class="card-preview" data-category="education">
+            <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1200&q=80" alt="Online learning">
+            <div class="card-preview__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-size:1.4rem;">BrightPath Academy</h2>
+                <span class="tag">Education</span>
+              </div>
+              <p style="color:var(--text-muted);">Hybrid education platform with cohort pathways, outcomes data, and admissions CTA.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/demos/education/">View demo</a>
+                <a class="btn btn-secondary" href="/demos/education/">Project details</a>
+              </div>
+            </div>
+          </article>
+          <article class="card-preview" data-category="property">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80" alt="Luxury apartments">
+            <div class="card-preview__body">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 style="margin:0; font-size:1.4rem;">Horizon Living</h2>
+                <span class="tag">Real Estate</span>
+              </div>
+              <p style="color:var(--text-muted);">High-end real estate showcase with sustainable design features and concierge services.</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/demos/real-estate/">View demo</a>
+                <a class="btn btn-secondary" href="/demos/real-estate/">Project details</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="services" class="section" style="padding:4rem 0;">
+      <div class="container" style="display:grid; gap:2.5rem;">
+        <div style="display:grid; gap:1rem; max-width:60ch;">
+          <h2 style="margin:0; font-size:2.1rem;">What’s included with every build.</h2>
+          <p style="color:var(--text-muted);">From discovery to launch, projects ship with modern stacks, analytics, and growth-ready tooling.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card" data-reveal>
+            <h3 style="margin:0;">Strategy &amp; positioning</h3>
+            <p style="color:var(--text-muted);">Collaborative workshops, audience mapping, and conversion journeys tailored to UK markets.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 style="margin:0;">Design systems</h3>
+            <p style="color:var(--text-muted);">Component libraries, responsive layouts, and accessible color palettes for sustainable scale.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 style="margin:0;">Launch &amp; optimisation</h3>
+            <p style="color:var(--text-muted);">SEO-ready builds, analytics instrumentation, and iterative optimisation retainers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section" style="padding:4rem 0;">
+      <div class="container" style="display:grid; gap:1.5rem; max-width:540px;">
+        <h2 style="margin:0; font-size:2rem;">Ready to collaborate?</h2>
+        <p style="color:var(--text-muted);">Share your goals and we’ll curate a tailored concept or adapt any of the demos above within days.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+          <a class="btn btn-primary" href="mailto:hello@example.com">Start a project</a>
+          <a class="btn btn-secondary" href="tel:+442012345678">Book a call</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:space-between; align-items:center;">
+      <p style="margin:0;">&copy; <span id="year"></span> Abdulrahman Awad. All rights reserved.</p>
+      <div style="display:flex; gap:1rem; font-weight:600;">
+        <a href="mailto:hello@example.com">Email</a>
+        <a href="tel:+442012345678">Phone</a>
+        <a href="https://wa.me/442012345678">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script>
+    const buttons = document.querySelectorAll('.filter-bar button');
+    const cards = document.querySelectorAll('[data-portfolio-grid] .card-preview');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const category = card.dataset.category;
+          card.style.display = filter === 'all' || category === filter ? 'grid' : 'none';
+        });
+      });
+    });
+  </script>
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/i18n.js" defer></script>
+  <script src="/assets/ui.js" defer></script>
+</body>
+</html>

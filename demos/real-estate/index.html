@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="amber">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizon Living — Real Estate Collective</title>
+  <meta name="description" content="Horizon Living curates sustainable real estate developments with concierge buying experiences across the UK.">
+  <meta name="theme-color" content="#d97706">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    body { background: linear-gradient(180deg, rgba(217,119,6,0.12), transparent 45%), var(--surface); }
+    .hero { padding: 6rem 0 4rem; }
+    .hero-grid { display: grid; gap: 3rem; align-items: center; }
+    .hero-copy { display:grid; gap:1.5rem; max-width:600px; }
+    .pill { display:inline-flex; align-items:center; gap:.5rem; padding:.5rem 1rem; border-radius:999px; border:1px solid var(--border); background:var(--surface-muted); font-weight:600; color:var(--primary); }
+    .grid-3 { display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+    .project-card { border-radius:var(--radius-lg); border:1px solid var(--border); overflow:hidden; background:var(--surface); box-shadow:var(--shadow-sm); display:grid; }
+    .project-card img { aspect-ratio:4/3; object-fit:cover; }
+    .project-card div { padding:1.5rem; display:grid; gap:.75rem; }
+    .features { display:grid; gap:1.5rem; }
+    .features article { border-radius:var(--radius-lg); border:1px solid var(--border); padding:1.75rem; background:color-mix(in srgb, var(--surface) 85%, rgba(217,119,6,0.1)); box-shadow:var(--shadow-sm); }
+    .cta { border-radius:var(--radius-lg); background: linear-gradient(135deg, rgba(217,119,6,0.18), rgba(15,118,110,0.16)); padding:3rem; display:grid; gap:1.5rem; }
+    .cta-actions { display:flex; flex-wrap:wrap; gap:1rem; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  </style>
+</head>
+<body>
+  <header class="site-header" data-auto-hide="header">
+    <div class="site-header__inner">
+      <a class="back-link" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11.707 4.293a1 1 0 0 1 0 1.414L8.414 9H16a1 1 0 1 1 0 2H8.414l3.293 3.293a1 1 0 0 1-1.414 1.414l-5-5a1 1 0 0 1 0-1.414l5-5a1 1 0 0 1 1.414 0z"/></svg>
+        Back to portfolio
+      </a>
+      <div class="theme-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle><span aria-hidden="true">🌗</span>Theme</button>
+        <select class="palette-picker" aria-label="Palette" data-palette-picker>
+          <option value="amber">Amber</option>
+          <option value="azure">Azure</option>
+        </select>
+        <select class="language-picker" aria-label="Language" data-language-picker>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="pill">Award-winning developments &middot; London, Bristol, Edinburgh</p>
+          <h1 style="font-size:clamp(2.6rem,4.5vw,3.6rem); margin:0;">Elevated living rooted in sustainability.</h1>
+          <p style="color:var(--text-muted); font-size:1.1rem;">Horizon Living curates boutique residences with biophilic design, net-zero technology, and concierge experiences tailored to modern buyers.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            <a class="btn btn-primary" href="#projects">View developments</a>
+            <a class="btn btn-secondary" href="mailto:hello@horizonliving.co.uk">Book a private tour</a>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80" alt="Modern residential building with terraces" style="border-radius:1.75rem; box-shadow:var(--shadow-lg);">
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="section" style="padding:4rem 0;">
+      <div class="container" style="display:grid; gap:2rem;">
+        <div style="display:grid; gap:1rem;">
+          <h2 style="margin:0; font-size:2.2rem;">Featured residences</h2>
+          <p style="color:var(--text-muted); max-width:60ch;">Explore limited-availability homes crafted with passive energy systems, bespoke interiors, and community-driven amenities.</p>
+        </div>
+        <div class="grid-3">
+          <article class="project-card" data-reveal>
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80" alt="Skyline residence">
+            <div>
+              <h3 style="margin:0;">Skyline Lofts</h3>
+              <p style="color:var(--text-muted);">Penthouse lofts overlooking the Thames with smart home automation and rooftop wellness club.</p>
+              <span style="font-weight:600; color:var(--primary);">From £1.2M</span>
+            </div>
+          </article>
+          <article class="project-card" data-reveal>
+            <img src="https://images.unsplash.com/photo-1468476396571-4d6f2a427ee7?auto=format&fit=crop&w=900&q=80" alt="Waterfront townhouses">
+            <div>
+              <h3 style="margin:0;">Harbour Row</h3>
+              <p style="color:var(--text-muted);">Waterfront townhouses with EV-ready garages, heat recovery systems, and artisan kitchens.</p>
+              <span style="font-weight:600; color:var(--primary);">From £850K</span>
+            </div>
+          </article>
+          <article class="project-card" data-reveal>
+            <img src="https://images.unsplash.com/photo-1529429617124-aee609f3c1c0?auto=format&fit=crop&w=900&q=80" alt="Garden community">
+            <div>
+              <h3 style="margin:0;">The Grove</h3>
+              <p style="color:var(--text-muted);">A 40-home garden community with co-working lounges, childcare suites, and edible landscaping.</p>
+              <span style="font-weight:600; color:var(--primary);">From £640K</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding:4rem 0;">
+      <div class="container grid-3">
+        <article class="features" data-reveal>
+          <article>
+            <h3 style="margin:0;">Sustainable by design</h3>
+            <p style="color:var(--text-muted);">Triple-glazed windows, solar arrays, and rainwater harvesting included as standard.</p>
+          </article>
+          <article>
+            <h3 style="margin:0;">Concierge services</h3>
+            <p style="color:var(--text-muted);">Private chefs, wellness experts, and dedicated move-in specialists on demand.</p>
+          </article>
+          <article>
+            <h3 style="margin:0;">Transparent buying journey</h3>
+            <p style="color:var(--text-muted);">Weekly progress dashboards, legal concierge, and fully digital contracts.</p>
+          </article>
+        </article>
+        <div class="card" data-reveal>
+          <h3 style="margin:0;">“We sold out in six weeks.”</h3>
+          <p style="color:var(--text-muted);">“Horizon Living’s concierge team guided our buyers from reservation to completion without friction.”</p>
+          <p style="margin:0; font-weight:600;">Jonathan Reid, Developer at Harbour Row</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3 style="margin:0;">Membership perks</h3>
+          <p style="color:var(--text-muted);">Residents unlock partner benefits across design houses, electric vehicle leases, and travel clubs.</p>
+          <ul style="margin:0; padding-left:1.2rem; color:var(--text-muted); display:grid; gap:.5rem;">
+            <li>Priority booking for rooftop events</li>
+            <li>Complimentary interior styling sessions</li>
+            <li>Exclusive financing partners</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding:4rem 0;">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2 style="margin:0 0 1rem; font-size:2rem;">Schedule a private consultation.</h2>
+            <p style="color:var(--text-muted); max-width:60ch;">Our advisors craft bespoke purchase journeys for international buyers, relocators, and investors alike.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:advisors@horizonliving.co.uk">Email advisors</a>
+            <a class="btn btn-secondary" href="tel:+442034567800">Call 020 3456 7800</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:space-between; align-items:center;">
+      <p style="margin:0;">&copy; <span id="year"></span> Horizon Living Collective.</p>
+      <div style="display:flex; gap:1rem; font-weight:600;">
+        <a href="mailto:hello@horizonliving.co.uk">Email</a>
+        <a href="tel:+442034567800">Phone</a>
+        <a href="https://wa.me/442034567800">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/i18n.js" defer></script>
+  <script src="/assets/ui.js" defer></script>
+</body>
+</html>
