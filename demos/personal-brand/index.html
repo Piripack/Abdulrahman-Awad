@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="azure">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Brand Demo — Abdulrahman Awad Portfolio</title>
+  <meta name="description" content="UK personal brand demo featuring keynote speaking slots, newsletter growth, and coaching CTAs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <meta name="theme-color" content="#2563eb">
+</head>
+<body>
+  <header class="site-header" data-auto-hide="header">
+    <div class="site-header__inner">
+      <a class="back-link" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11.707 4.293a1 1 0 0 1 0 1.414L8.414 9H16a1 1 0 1 1 0 2H8.414l3.293 3.293a1 1 0 0 1-1.414 1.414l-5-5a1 1 0 0 1 0-1.414l5-5a1 1 0 0 1 1.414 0z"/></svg>
+        Back to portfolio
+      </a>
+      <div class="theme-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle><span aria-hidden="true">🌗</span>Theme</button>
+        <select class="palette-picker" aria-label="Palette" data-palette-picker><option value="azure">Azure</option></select>
+        <select class="language-picker" aria-label="Language" data-language-picker><option value="en">English</option></select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" style="padding:6rem 0 4rem;">
+      <div class="container" style="display:grid;gap:3rem;align-items:center;">
+        <div style="display:grid;gap:1.5rem;max-width:620px;">
+          <p style="display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-muted);font-weight:600;color:var(--primary);">Keynote speaker, mentor, and weekly newsletter author</p>
+          <h1 style="font-size:clamp(2.5rem,5vw,3.5rem);margin:0;">Build authority with content that sounds unmistakably like you.</h1>
+          <p style="color:var(--text-muted);font-size:1.1rem;">Turn audience insight into speaking tours, book launches, and executive coaching programmes across the UK.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            <a class="btn btn-primary" href="#subscribe">Subscribe to newsletter</a>
+            <a class="btn btn-secondary" href="mailto:hello@example.com">Enquire for speaking</a>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" alt="Speaker presenting to an audience" style="border-radius:1.75rem;box-shadow:var(--shadow-lg);">
+      </div>
+    </section>
+    <section id="subscribe" class="section" style="padding:4rem 0;">
+      <div class="container" style="display:grid;gap:2.5rem;">
+        <div data-reveal>
+          <h2 style="font-size:2rem;margin:0 0 1rem;">Featured deliverables</h2>
+          <p style="color:var(--text-muted);max-width:60ch;">Weekly essays on leadership, live cohort programmes, and a private mastermind for founders scaling beyond Series A.</p>
+        </div>
+        <div style="display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+          <article class="card" data-reveal>
+            <h3 style="margin:0;">Insightful newsletter</h3>
+            <p style="color:var(--text-muted);">Actionable notes sent every Friday with scripts, frameworks, and UK case studies.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 style="margin:0;">Signature workshops</h3>
+            <p style="color:var(--text-muted);">Host executive away days with facilitated exercises and take-home toolkits.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 style="margin:0;">Mentor programme</h3>
+            <p style="color:var(--text-muted);">Invite-only mentoring for women in leadership navigating scale-up journeys.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center;">
+      <p style="margin:0;">&copy; <span id="year"></span> Abdulrahman Awad.</p>
+      <div style="display:flex;gap:1rem;font-weight:600;">
+        <a href="mailto:hello@example.com">Email</a>
+        <a href="tel:+442012345678">Phone</a>
+        <a href="https://wa.me/442012345678">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/i18n.js" defer></script>
+  <script src="/assets/ui.js" defer></script>
+</body>
+</html>

@@ -1,1403 +1,160 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-palette="azure">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lumina Market &mdash; Modern Lifestyle Store</title>
+  <title>Abdulrahman Awad — Web Portfolio Demos</title>
+  <meta name="description" content="Explore five polished web design demos crafted for agencies, services, restaurants, personal brands, and e-commerce." />
+  <meta property="og:title" content="Abdulrahman Awad — Web Portfolio Demos">
+  <meta property="og:description" content="Explore five polished web design demos crafted for agencies, services, restaurants, personal brands, and e-commerce.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80">
+  <meta name="theme-color" content="#2563eb">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light dark;
-      --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --transition: 200ms ease;
-
-      --bg: #ffffff;
-      --bg-muted: #f5f5f7;
-      --bg-subtle: rgba(15, 23, 42, 0.04);
-      --text: #0f172a;
-      --text-muted: #475569;
-      --primary: #4f46e5;
-      --primary-dark: #4338ca;
-      --accent: linear-gradient(135deg, #6366f1, #ec4899);
-      --border: rgba(15, 23, 42, 0.1);
-      --shadow: 0 20px 45px -22px rgba(79, 70, 229, 0.45);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --bg-muted: #111827;
-      --bg-subtle: rgba(255, 255, 255, 0.04);
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --primary: #8b5cf6;
-      --primary-dark: #7c3aed;
-      --border: rgba(148, 163, 184, 0.16);
-      --shadow: 0 26px 50px -24px rgba(139, 92, 246, 0.5);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-family);
-      background: var(--bg);
-      color: var(--text);
-      transition: background var(--transition), color var(--transition);
-    }
-
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1120px, 92vw);
-      margin: 0 auto;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 80%, transparent);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 0;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-
-    .brand span {
-      width: 38px;
-      height: 38px;
-      border-radius: 14px;
-      background: var(--accent);
-      display: grid;
-      place-content: center;
-      color: #fff;
-      font-size: 1rem;
-      box-shadow: var(--shadow);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .nav-links a {
-      position: relative;
-      padding-bottom: 0.25rem;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 2px;
-      width: 100%;
-      background: var(--primary);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform var(--transition);
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a:focus-visible::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .theme-toggle,
-    .cart-toggle {
-      border: 1px solid var(--border);
-      background: var(--bg-muted);
-      color: var(--text);
-      padding: 0.6rem 0.85rem;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: transform var(--transition), background var(--transition), border var(--transition);
-    }
-
-    .theme-toggle:hover,
-    .cart-toggle:hover {
-      transform: translateY(-1px);
-      border-color: transparent;
-    }
-
-    .cart-count {
-      display: inline-flex;
-      width: 20px;
-      height: 20px;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .hero {
-      padding: 7rem 0 5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.2), transparent 55%),
-        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.16), transparent 50%);
-      pointer-events: none;
-      opacity: 0.85;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3rem;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 3.4rem);
-      margin-bottom: 1.2rem;
-      line-height: 1.15;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 34ch;
-    }
-
-    .hero-cta {
-      margin-top: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .btn-primary,
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 1.4rem;
-      border-radius: 999px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: var(--shadow);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 24px 45px -20px rgba(236, 72, 153, 0.5);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-muted);
-      border-color: transparent;
-    }
-
-    .hero-media {
-      position: relative;
-    }
-
-    .hero-media img {
-      border-radius: 24px;
-      box-shadow: 0 30px 70px -40px rgba(15, 23, 42, 0.6);
-      object-fit: cover;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-    }
-
-    .badge-hero {
-      position: absolute;
-      bottom: 8%;
-      left: 8%;
-      background: var(--bg);
-      padding: 1.1rem 1.4rem;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      max-width: 250px;
-    }
-
-    .badge-hero strong {
-      display: block;
-      font-size: 1.1rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .section {
-      padding: 5rem 0;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-header h2 {
-      font-size: 2rem;
-      margin: 0;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      max-width: 45ch;
-    }
-
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .pill {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      padding: 0.55rem 1.25rem;
-      border-radius: 999px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background var(--transition), color var(--transition), border var(--transition), transform var(--transition);
-    }
-
-    .pill.active,
-    .pill:hover {
-      background: var(--primary);
-      border-color: transparent;
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .collection-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .collection-card {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      min-height: 260px;
-      background: var(--bg-muted);
-      border: 1px solid var(--border);
-      transition: transform var(--transition), box-shadow var(--transition);
-    }
-
-    .collection-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 30px 65px -46px rgba(79, 70, 229, 0.65);
-    }
-
-    .collection-card img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.85);
-    }
-
-    .collection-card strong {
-      position: absolute;
-      left: 1.4rem;
-      bottom: 1.4rem;
-      color: #fff;
-      font-size: 1.3rem;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .filters .search {
-      flex: 1 1 240px;
-      display: flex;
-      align-items: center;
-      background: var(--bg-muted);
-      border-radius: 999px;
-      padding: 0.5rem 0.75rem;
-      border: 1px solid var(--border);
-    }
-
-    .filters input[type="search"] {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 1rem;
-      width: 100%;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .filters select {
-      border: 1px solid var(--border);
-      background: var(--bg-muted);
-      border-radius: 999px;
-      padding: 0.55rem 1rem;
-      font-family: inherit;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2rem;
-    }
-
-    .product-card {
-      border-radius: 24px;
-      padding: 1.25rem;
-      background: var(--bg-muted);
-      border: 1px solid transparent;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      transition: transform var(--transition), border var(--transition), box-shadow var(--transition);
-      position: relative;
-    }
-
-    .product-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--primary);
-      box-shadow: 0 30px 60px -46px rgba(99, 102, 241, 0.6);
-    }
-
-    .product-card img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 18px;
-    }
-
-    .product-card h3 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
-
-    .product-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .product-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .price {
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    .product-card .btn-primary {
-      padding: 0.65rem 1.1rem;
-      border-radius: 14px;
-      font-size: 0.95rem;
-      flex: 1;
-      justify-content: center;
-      box-shadow: none;
-      background: var(--primary);
-    }
-
-    .badge {
-      position: absolute;
-      top: 1.2rem;
-      left: 1.2rem;
-      background: rgba(15, 23, 42, 0.75);
-      color: #fff;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    [data-theme="dark"] .badge {
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    .highlights {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-    }
-
-    .highlight-card {
-      padding: 1.5rem;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--bg-muted);
-      display: grid;
-      gap: 0.75rem;
-    }
-
-    .highlight-card span {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      background: var(--accent);
-      color: white;
-      font-weight: 700;
-      font-size: 1.15rem;
-    }
-
-    .testimonials {
-      background: var(--bg-muted);
-      border-radius: 26px;
-      padding: 3rem;
-      display: grid;
-      gap: 2rem;
-      border: 1px solid var(--border);
-    }
-
-    .testimonial-grid {
-      display: grid;
-      gap: 1.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    }
-
-    .testimonial-card {
-      background: var(--bg);
-      border-radius: 18px;
-      padding: 1.75rem;
-      border: 1px solid var(--border);
-      display: grid;
-      gap: 1rem;
-    }
-
-    .testimonial-card strong {
-      font-size: 1.05rem;
-    }
-
-    .cta {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(236, 72, 153, 0.9));
-      color: white;
-      border-radius: 28px;
-      padding: 3rem;
-      text-align: center;
-      display: grid;
-      gap: 1.2rem;
-      box-shadow: var(--shadow);
-    }
-
-    .cta form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      justify-content: center;
-    }
-
-    .cta input[type="email"] {
-      border: none;
-      padding: 0.9rem 1.1rem;
-      border-radius: 999px;
-      min-width: min(320px, 90vw);
-      font-family: inherit;
-    }
-
-    .cta button {
-      background: #0f172a;
-      color: white;
-      border: none;
-      border-radius: 999px;
-      padding: 0.85rem 1.5rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform var(--transition), background var(--transition);
-    }
-
-    .cta button:hover {
-      transform: translateY(-2px);
-      background: rgba(15, 23, 42, 0.85);
-    }
-
-    footer {
-      padding: 3rem 0;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    footer .footer-grid {
-      display: grid;
-      gap: 2rem;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    }
-
-    footer ul {
-      list-style: none;
-      padding: 0;
-      margin: 1rem 0 0;
-      display: grid;
-      gap: 0.6rem;
-    }
-
-    footer a {
-      color: inherit;
-    }
-
-    .cart-panel {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 100%;
-      width: min(360px, 90vw);
-      background: var(--bg);
-      border-left: 1px solid var(--border);
-      box-shadow: -10px 0 40px -22px rgba(15, 23, 42, 0.45);
-      transform: translateX(100%);
-      transition: transform 260ms ease;
-      display: flex;
-      flex-direction: column;
-      z-index: 200;
-    }
-
-    .cart-panel.open {
-      transform: translateX(0);
-    }
-
-    .cart-header {
-      padding: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 600;
-    }
-
-    .cart-items {
-      flex: 1;
-      overflow-y: auto;
-      display: grid;
-      gap: 1rem;
-      padding: 1.5rem;
-    }
-
-    .cart-empty {
-      text-align: center;
-      color: var(--text-muted);
-    }
-
-    .cart-item {
-      display: grid;
-      grid-template-columns: 80px 1fr;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    .cart-item img {
-      width: 80px;
-      height: 80px;
-      border-radius: 16px;
-      object-fit: cover;
-    }
-
-    .cart-item h4 {
-      margin: 0 0 0.25rem;
-      font-size: 1rem;
-    }
-
-    .cart-item-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .qty-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.3rem 0.75rem;
-    }
-
-    .qty-controls button {
-      border: none;
-      background: transparent;
-      font-size: 1rem;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .remove-item {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cart-footer {
-      padding: 1.5rem;
-      border-top: 1px solid var(--border);
-      display: grid;
-      gap: 1rem;
-    }
-
-    .cart-footer button {
-      padding: 0.9rem 1.2rem;
-      border-radius: 14px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cart-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 220ms ease;
-      z-index: 150;
-    }
-
-    .cart-overlay.show {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero p {
-        margin: 0 auto;
-      }
-
-      .hero-cta {
-        justify-content: center;
-      }
-
-      .hero-media img {
-        max-width: 420px;
-        margin: 0 auto;
-      }
-
-      .badge-hero {
-        left: 50%;
-        transform: translateX(-50%);
-      }
-
-      .topbar-inner {
-        flex-wrap: wrap;
-      }
-
-      .nav-links {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .topbar-inner {
-        justify-content: center;
-      }
-
-      .header-actions {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .section-header {
-        justify-content: center;
-        text-align: center;
-      }
-
-      .badge-hero {
-        position: relative;
-        transform: none;
-        left: auto;
-        bottom: auto;
-        margin: 1.5rem auto 0;
-      }
-
-      .testimonials {
-        padding: 2rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','-apple-system','BlinkMacSystemFont','Segoe UI','sans-serif']},colors:{surface:'var(--surface)',muted:'var(--surface-muted)',primary:'var(--primary)',text:'var(--text)','text-muted':'var(--text-muted)'}}}}</script>
 </head>
-<body>
-  <div class="cart-overlay" aria-hidden="true"></div>
-  <aside class="cart-panel" aria-hidden="true" aria-labelledby="cart-heading" role="dialog">
-    <div class="cart-header">
-      <span id="cart-heading">Your cart</span>
-      <button class="remove-item" data-close-cart type="button">Close</button>
-    </div>
-    <div class="cart-items" aria-live="polite"></div>
-    <div class="cart-footer">
-      <div class="cart-total">Total: <strong>$0.00</strong></div>
-      <button type="button">Checkout securely</button>
-    </div>
-  </aside>
-
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#home">
-        <span>LM</span>
-        Lumina Market
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#collections">Collections</a>
-        <a href="#catalog">Catalog</a>
-        <a href="#stories">Stories</a>
-        <a href="#subscribe">Subscribe</a>
+<body class="bg-[var(--surface)] text-[var(--text)]">
+  <header class="site-header" data-auto-hide="header">
+    <div class="site-header__inner">
+      <a href="#main" class="sr-only">Skip to content</a>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--primary)] text-white text-lg font-semibold shadow-lg">AA</span>
+        <div>
+          <p class="text-sm font-semibold tracking-wide uppercase text-[var(--text-muted)]" data-i18n="nav.home">Portfolio</p>
+          <h1 class="text-lg font-bold">Digital experience library</h1>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--text-muted)]">
+        <a href="#demos" class="hover:text-[var(--text)] transition" data-i18n="nav.demos">Demos</a>
+        <a href="#contact" class="hover:text-[var(--text)] transition" data-i18n="nav.contact">Contact</a>
       </nav>
-      <div class="header-actions">
-        <button class="theme-toggle" type="button" aria-pressed="false">
+      <div class="theme-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle>
           <span aria-hidden="true">🌗</span>
-          Theme
+          <span class="text-sm" data-i18n="controls.theme">Theme</span>
         </button>
-        <button class="cart-toggle" type="button" aria-expanded="false">
-          <span aria-hidden="true">🛒</span>
-          Cart
-          <span class="cart-count" aria-live="polite">0</span>
-        </button>
+        <select class="palette-picker" aria-label="Palette" data-palette-picker>
+          <option value="azure">Azure</option>
+        </select>
+        <select class="language-picker" aria-label="Language" data-language-picker>
+          <option value="en">English</option>
+        </select>
       </div>
     </div>
   </header>
-
-  <main>
-    <section id="home" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="pill" style="display:inline-flex; background: var(--bg-muted); border-radius: 999px; padding: 0.35rem 0.85rem; border: 1px solid var(--border); font-weight: 600; color: var(--primary);">New Collection &middot; Summer 2024</p>
-          <h1>Design-led essentials for a life well curated.</h1>
-          <p>Shop mindful products from independent designers, sustainable makers, and future-ready brands. Every order is packaged with zero-waste materials and ships worldwide within 48 hours.</p>
-          <div class="hero-cta">
-            <button class="btn-primary" type="button">Explore featured drops</button>
-            <button class="btn-outline" type="button">Shop ethical edit</button>
+  <main id="main" class="relative">
+    <section class="relative overflow-hidden py-20" data-reveal>
+      <div class="mx-auto flex max-w-6xl flex-col gap-12 px-6 lg:flex-row lg:items-center">
+        <div class="lg:w-1/2 space-y-6">
+          <p class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-sm font-semibold text-[var(--primary)]">Five launch-ready templates</p>
+          <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">Showcase-ready demos for bold UK brands.</h2>
+          <p class="text-lg text-[var(--text-muted)]" data-i18n="hero.tagline">Curated digital experiences for modern brands.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#demos" class="btn btn-primary" data-i18n="cards.launch">Launch demo</a>
+            <a href="#contact" class="btn btn-secondary" data-i18n="cards.explore">Explore services</a>
           </div>
         </div>
-        <div class="hero-media">
-          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Selection of lifestyle products displayed on a modern table">
-          <div class="badge-hero">
-            <strong>Trusted by 120K+ shoppers</strong>
-            Rated 4.8/5 from our global community and climate-neutral certified since 2021.
-          </div>
+        <div class="lg:w-1/2">
+          <img class="w-full rounded-[1.75rem] shadow-2xl" src="https://images.unsplash.com/photo-1523475472560-d2df97ec485c?auto=format&fit=crop&w=1200&q=80" alt="Designers collaborating in a modern studio" loading="lazy">
         </div>
       </div>
     </section>
-
-    <section id="collections" class="section">
-      <div class="container">
-        <div class="section-header">
+    <section id="demos" class="px-6 py-16" data-reveal>
+      <div class="mx-auto max-w-6xl space-y-12">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2>Shop the Collections</h2>
-            <p>Discover curated edits inspired by mindful living &mdash; crafted to elevate every ritual from sunrise to wind-down.</p>
+            <h2 class="text-3xl font-semibold">Live demo directory</h2>
+            <p class="text-[var(--text-muted)]">Each concept is optimised for UK audiences with friendly copy and responsive layouts.</p>
           </div>
-          <a class="btn-outline" href="#catalog">View all products</a>
         </div>
-        <div class="collection-grid">
-          <article class="collection-card">
-            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80" alt="Collection of soft neutral apparel">
-            <strong>Slow Crafted Apparel</strong>
-          </article>
-          <article class="collection-card">
-            <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=900&q=80" alt="Minimal home decor styling">
-            <strong>Minimalist Home</strong>
-          </article>
-          <article class="collection-card">
-            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=900&q=80" alt="Artisanal accessories and jewelry">
-            <strong>Artisan Accessories</strong>
-          </article>
-          <article class="collection-card">
-            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" alt="Tech gadgets placed on a desk">
-            <strong>Future Tech</strong>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="catalog" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Featured Catalog</h2>
-            <p>Filter by category or search to find the pieces that match your rhythm. Fresh drops weekly and limited-run collabs.</p>
-          </div>
-          <div class="filters">
-            <div class="pill-group" role="tablist" aria-label="Filter products by category">
-              <button class="pill active" data-category="all" role="tab" aria-selected="true">All</button>
-              <button class="pill" data-category="Apparel" role="tab">Apparel</button>
-              <button class="pill" data-category="Accessories" role="tab">Accessories</button>
-              <button class="pill" data-category="Tech" role="tab">Tech</button>
-              <button class="pill" data-category="Home" role="tab">Home</button>
+        <div class="card-grid">
+          <article class="card" data-reveal>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-2xl font-semibold">Service business</h3>
+              <span class="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-sm font-semibold text-[var(--primary)]">B2B</span>
             </div>
-            <label class="search" for="product-search">
-              <span aria-hidden="true">🔍</span>
-              <input id="product-search" type="search" placeholder="Search products" aria-label="Search products">
-            </label>
-            <label for="sort-select" class="visually-hidden">Sort products</label>
-            <select id="sort-select">
-              <option value="featured">Featured</option>
-              <option value="low-high">Price: Low to High</option>
-              <option value="high-low">Price: High to Low</option>
-              <option value="newest">Newest</option>
-            </select>
-          </div>
-        </div>
-        <div class="product-grid" aria-live="polite"></div>
-        <div class="highlights">
-          <div class="highlight-card">
-            <span>01</span>
-            <strong>Climate Positive Packaging</strong>
-            <p>Our parcels are 100% compostable and every shipment is offset. Track impact inside your account dashboard.</p>
-          </div>
-          <div class="highlight-card">
-            <span>02</span>
-            <strong>Flexible Payment Options</strong>
-            <p>Pay now or split your order with zero fees. We accept major cards, digital wallets, and BNPL services.</p>
-          </div>
-          <div class="highlight-card">
-            <span>03</span>
-            <strong>48h Worldwide Dispatch</strong>
-            <p>Real-time tracking and priority support on every order. Free returns within 30 days, no questions asked.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="stories" class="section">
-      <div class="container testimonials">
-        <div>
-          <h2>What our community is loving</h2>
-          <p style="color: var(--text-muted); max-width: 60ch;">Thousands of verified shoppers trust Lumina Market to source thoughtful goods that last. Hear what they say about the experience.</p>
-        </div>
-        <div class="testimonial-grid">
-          <article class="testimonial-card">
-            <strong>Maya Cooper</strong>
-            <p>“Everything feels considered &mdash; from the curation to the unboxing. My ceramic set arrived in perfect condition within two days.”</p>
-            <span style="color: var(--primary); font-weight: 600;">Verified Home Collection purchase</span>
+            <p class="text-[var(--text-muted)]">Consultancy-flavoured landing tailored for ambitious UK service providers.</p>
+            <div class="flex flex-wrap gap-3">
+              <a class="btn btn-primary" href="/demos/service-business/" data-i18n="buttons.viewLive">View live</a>
+              <a class="btn btn-secondary" href="/demos/service-business/" data-i18n="buttons.learnMore">Learn more</a>
+            </div>
           </article>
-          <article class="testimonial-card">
-            <strong>Elias Grant</strong>
-            <p>“The quality is unreal and I love the sustainability reports that come with every order. The new wearable tech drop is a game changer.”</p>
-            <span style="color: var(--primary); font-weight: 600;">Verified Tech Collection purchase</span>
+          <article class="card" data-reveal>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-2xl font-semibold">Restaurant</h3>
+              <span class="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-sm font-semibold text-[var(--primary)]">Hospitality</span>
+            </div>
+            <p class="text-[var(--text-muted)]">Seasonal tasting menus, provenance stories, and effortless table booking.</p>
+            <div class="flex flex-wrap gap-3">
+              <a class="btn btn-primary" href="/demos/restaurant/" data-i18n="buttons.viewLive">View live</a>
+              <a class="btn btn-secondary" href="/demos/restaurant/" data-i18n="buttons.reserve">Reserve table</a>
+            </div>
           </article>
-          <article class="testimonial-card">
-            <strong>Aisha Rahman</strong>
-            <p>“Customer support helped me size the linen set perfectly. I can’t imagine shopping anywhere else for mindful essentials.”</p>
-            <span style="color: var(--primary); font-weight: 600;">Verified Apparel Collection purchase</span>
+          <article class="card" data-reveal>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-2xl font-semibold">Personal brand</h3>
+              <span class="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-sm font-semibold text-[var(--primary)]">Creator</span>
+            </div>
+            <p class="text-[var(--text-muted)]">Showcase thought leadership, live events, and newsletter growth in one hub.</p>
+            <div class="flex flex-wrap gap-3">
+              <a class="btn btn-primary" href="/demos/personal-brand/" data-i18n="buttons.viewLive">View live</a>
+              <a class="btn btn-secondary" href="/demos/personal-brand/" data-i18n="buttons.getStarted">Get started</a>
+            </div>
+          </article>
+          <article class="card" data-reveal>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-2xl font-semibold">Online store</h3>
+              <span class="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-sm font-semibold text-[var(--primary)]">Retail</span>
+            </div>
+            <p class="text-[var(--text-muted)]">Immersive e-commerce demo featuring curated collections and ethical storytelling.</p>
+            <div class="flex flex-wrap gap-3">
+              <a class="btn btn-primary" href="/demos/online-store/" data-i18n="buttons.viewLive">View live</a>
+              <a class="btn btn-secondary" href="/demos/online-store/" data-i18n="buttons.learnMore">Learn more</a>
+            </div>
+          </article>
+          <article class="card" data-reveal>
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-2xl font-semibold">Agency</h3>
+              <span class="rounded-full bg-[var(--surface-muted)] px-3 py-1 text-sm font-semibold text-[var(--primary)]">Studio</span>
+            </div>
+            <p class="text-[var(--text-muted)]">Full-service agency splash page with proof points and lead generation CTA.</p>
+            <div class="flex flex-wrap gap-3">
+              <a class="btn btn-primary" href="/demos/agency/" data-i18n="buttons.viewLive">View live</a>
+              <a class="btn btn-secondary" href="/demos/agency/" data-i18n="buttons.bookCall">Book a call</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
-
-    <section id="subscribe" class="section">
-      <div class="container">
-        <div class="cta">
-          <h2>Stay ahead of limited drops</h2>
-          <p>Join 120K+ subscribers receiving curated trend reports, product waitlists, and exclusive launch invites.</p>
-          <form>
-            <label class="visually-hidden" for="newsletter-email">Email address</label>
-            <input id="newsletter-email" type="email" placeholder="you@example.com" required>
-            <button type="submit">Notify me</button>
-          </form>
+    <section id="contact" class="bg-[var(--surface-muted)] px-6 py-16" data-reveal>
+      <div class="mx-auto max-w-4xl space-y-6">
+        <h2 class="text-3xl font-semibold">Let’s collaborate</h2>
+        <p class="text-lg text-[var(--text-muted)]">Based in London with global availability. Each build ships with analytics, accessibility, and SEO baked in.</p>
+        <div class="flex flex-wrap gap-4">
+          <a class="btn btn-primary" href="mailto:hello@example.com" data-i18n="buttons.contact">Contact us</a>
+          <a class="btn btn-secondary" href="tel:+442012345678" data-i18n="buttons.bookCall">Book a call</a>
         </div>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container footer-grid">
-      <div>
-        <a class="brand" href="#home">
-          <span>LM</span>
-          Lumina Market
-        </a>
-        <p style="margin-top: 1rem;">Thoughtfully sourced lifestyle essentials &mdash; delivered with transparency, speed, and joy.</p>
-      </div>
-      <div>
-        <strong>Customer Care</strong>
-        <ul>
-          <li><a href="#">Support center</a></li>
-          <li><a href="#">Shipping &amp; returns</a></li>
-          <li><a href="#">Track your order</a></li>
-        </ul>
-      </div>
-      <div>
-        <strong>About</strong>
-        <ul>
-          <li><a href="#">Our story</a></li>
-          <li><a href="#">Sustainability</a></li>
-          <li><a href="#">Careers</a></li>
-        </ul>
-      </div>
-      <div>
-        <strong>Connect</strong>
-        <ul>
-          <li><a href="mailto:hello@luminamarket.com">hello@luminamarket.com</a></li>
-          <li><a href="#">Instagram</a></li>
-          <li><a href="#">Pinterest</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container" style="margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;">
-      <span>&copy; <span id="year"></span> Lumina Market. Crafted with planet-positive values.</span>
-      <div style="display: flex; gap: 1rem;">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">Accessibility</a>
+  <footer class="site-footer">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; <span id="year"></span> Abdulrahman Awad. Crafted in London.</p>
+      <div class="flex flex-wrap gap-4 text-sm font-semibold">
+        <a href="mailto:hello@example.com" data-i18n="footer.email">Email</a>
+        <a href="tel:+442012345678" data-i18n="footer.phone">Phone</a>
+        <a href="https://wa.me/442012345678" data-i18n="footer.whatsapp">WhatsApp</a>
       </div>
     </div>
   </footer>
-
-  <script>
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const root = document.documentElement;
-    const themeToggle = document.querySelector('.theme-toggle');
-    const storedTheme = localStorage.getItem('lumina-theme');
-
-    function setTheme(theme) {
-      root.setAttribute('data-theme', theme);
-      themeToggle.setAttribute('aria-pressed', theme === 'dark');
-      localStorage.setItem('lumina-theme', theme);
-      themeToggle.innerHTML = `${theme === 'dark' ? '☀️' : '🌗'} <span>Theme</span>`;
-    }
-
-    function initTheme() {
-      if (storedTheme) {
-        setTheme(storedTheme);
-      } else {
-        setTheme(prefersDark.matches ? 'dark' : 'light');
-      }
-    }
-
-    prefersDark.addEventListener('change', (event) => {
-      const saved = localStorage.getItem('lumina-theme');
-      if (!saved) {
-        setTheme(event.matches ? 'dark' : 'light');
-      }
-    });
-
-    themeToggle.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme');
-      setTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
-    initTheme();
-
-    const products = [
-      {
-        id: 'linen-set',
-        name: 'Linen Lounge Set',
-        price: 168,
-        category: 'Apparel',
-        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80',
-        rating: 4.8,
-        reviews: 128,
-        isNew: true,
-        createdAt: '2024-06-02'
-      },
-      {
-        id: 'ceramic-set',
-        name: 'Hand-thrown Ceramic Duo',
-        price: 96,
-        category: 'Home',
-        image: 'https://images.unsplash.com/photo-1523419409543-0c1df022bdd1?auto=format&fit=crop&w=900&q=80',
-        rating: 4.9,
-        reviews: 89,
-        isNew: false,
-        createdAt: '2024-04-18'
-      },
-      {
-        id: 'wireless-orb',
-        name: 'Wireless Charging Orb',
-        price: 128,
-        category: 'Tech',
-        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',
-        rating: 4.7,
-        reviews: 203,
-        isNew: true,
-        createdAt: '2024-06-10'
-      },
-      {
-        id: 'aroma-kit',
-        name: 'Botanical Aroma Kit',
-        price: 78,
-        category: 'Home',
-        image: 'https://images.unsplash.com/photo-1523294587484-bae6cc870010?auto=format&fit=crop&w=900&q=80',
-        rating: 4.6,
-        reviews: 67,
-        isNew: false,
-        createdAt: '2024-03-15'
-      },
-      {
-        id: 'travel-pack',
-        name: 'Modular Travel Pack',
-        price: 210,
-        category: 'Accessories',
-        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80',
-        rating: 4.9,
-        reviews: 140,
-        isNew: true,
-        createdAt: '2024-05-22'
-      },
-      {
-        id: 'signature-fragrance',
-        name: 'Signature Clean Fragrance',
-        price: 98,
-        category: 'Accessories',
-        image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80',
-        rating: 4.5,
-        reviews: 59,
-        isNew: false,
-        createdAt: '2024-02-04'
-      },
-      {
-        id: 'smart-lamp',
-        name: 'Ambient Smart Lamp',
-        price: 134,
-        category: 'Home',
-        image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80',
-        rating: 4.8,
-        reviews: 174,
-        isNew: false,
-        createdAt: '2024-01-12'
-      },
-      {
-        id: 'wellness-tracker',
-        name: 'Wellness Tracker Band',
-        price: 142,
-        category: 'Tech',
-        image: 'https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=900&q=80',
-        rating: 4.7,
-        reviews: 192,
-        isNew: false,
-        createdAt: '2024-03-28'
-      }
-    ];
-
-    const productGrid = document.querySelector('.product-grid');
-    const categoryButtons = document.querySelectorAll('.pill-group .pill');
-    const searchInput = document.querySelector('#product-search');
-    const sortSelect = document.querySelector('#sort-select');
-
-    const cartToggle = document.querySelector('.cart-toggle');
-    const cartPanel = document.querySelector('.cart-panel');
-    const cartOverlay = document.querySelector('.cart-overlay');
-    const cartItemsContainer = document.querySelector('.cart-items');
-    const cartFooter = document.querySelector('.cart-footer');
-    const cartTotal = document.querySelector('.cart-total strong');
-    const cartCount = document.querySelector('.cart-count');
-
-    const state = {
-      category: 'all',
-      query: '',
-      sort: 'featured',
-      cart: new Map()
-    };
-
-    function formatCurrency(value) {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
-    }
-
-    function filterProducts() {
-      let filtered = [...products];
-      if (state.category !== 'all') {
-        filtered = filtered.filter(product => product.category === state.category);
-      }
-      if (state.query) {
-        const q = state.query.toLowerCase();
-        filtered = filtered.filter(product => product.name.toLowerCase().includes(q));
-      }
-      switch (state.sort) {
-        case 'low-high':
-          filtered.sort((a, b) => a.price - b.price);
-          break;
-        case 'high-low':
-          filtered.sort((a, b) => b.price - a.price);
-          break;
-        case 'newest':
-          filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-          break;
-        default:
-          filtered.sort((a, b) => Number(b.isNew) - Number(a.isNew));
-      }
-      return filtered;
-    }
-
-    function renderProducts() {
-      const productsToRender = filterProducts();
-      if (!productsToRender.length) {
-        productGrid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">No products match your filters yet. Try adjusting the search or category.</p>';
-        return;
-      }
-      productGrid.innerHTML = productsToRender.map(product => `
-        <article class="product-card" data-id="${product.id}">
-          ${product.isNew ? '<span class="badge">New drop</span>' : ''}
-          <img src="${product.image}" alt="${product.name}">
-          <div>
-            <h3>${product.name}</h3>
-            <div class="product-meta">
-              <span>${product.category}</span>
-              <span>★ ${product.rating.toFixed(1)} (${product.reviews})</span>
-            </div>
-          </div>
-          <div class="product-actions">
-            <span class="price">${formatCurrency(product.price)}</span>
-            <button class="btn-primary" type="button" data-add-to-cart>Quick add</button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function openCart() {
-      cartPanel.classList.add('open');
-      cartOverlay.classList.add('show');
-      cartPanel.setAttribute('aria-hidden', 'false');
-      cartToggle.setAttribute('aria-expanded', 'true');
-    }
-
-    function closeCart() {
-      cartPanel.classList.remove('open');
-      cartOverlay.classList.remove('show');
-      cartPanel.setAttribute('aria-hidden', 'true');
-      cartToggle.setAttribute('aria-expanded', 'false');
-    }
-
-    function updateCartDisplay() {
-      const items = Array.from(state.cart.values());
-      cartItemsContainer.innerHTML = '';
-      if (!items.length) {
-        cartItemsContainer.innerHTML = '<p class="cart-empty">Your cart is feeling light. Add something you love!</p>';
-        cartFooter.querySelector('button').disabled = true;
-        cartFooter.querySelector('button').style.opacity = 0.7;
-        cartTotal.textContent = '$0.00';
-      } else {
-        cartFooter.querySelector('button').disabled = false;
-        cartFooter.querySelector('button').style.opacity = 1;
-        let total = 0;
-        items.forEach(item => {
-          total += item.price * item.quantity;
-          const cartItem = document.createElement('div');
-          cartItem.className = 'cart-item';
-          cartItem.innerHTML = `
-            <img src="${item.image}" alt="${item.name}">
-            <div>
-              <h4>${item.name}</h4>
-              <div class="cart-item-actions">
-                <div class="qty-controls" data-id="${item.id}">
-                  <button type="button" data-action="decrement" aria-label="Decrease quantity">-</button>
-                  <span>${item.quantity}</span>
-                  <button type="button" data-action="increment" aria-label="Increase quantity">+</button>
-                </div>
-                <span>${formatCurrency(item.price * item.quantity)}</span>
-              </div>
-              <button class="remove-item" type="button" data-remove="${item.id}">Remove</button>
-            </div>
-          `;
-          cartItemsContainer.appendChild(cartItem);
-        });
-        cartTotal.textContent = formatCurrency(total);
-      }
-      cartCount.textContent = items.reduce((sum, item) => sum + item.quantity, 0);
-    }
-
-    function addToCart(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
-      if (state.cart.has(productId)) {
-        const existing = state.cart.get(productId);
-        existing.quantity += 1;
-      } else {
-        state.cart.set(productId, { ...product, quantity: 1 });
-      }
-      updateCartDisplay();
-      openCart();
-    }
-
-    function changeQuantity(productId, delta) {
-      if (!state.cart.has(productId)) return;
-      const item = state.cart.get(productId);
-      item.quantity += delta;
-      if (item.quantity <= 0) {
-        state.cart.delete(productId);
-      }
-      updateCartDisplay();
-    }
-
-    function removeFromCart(productId) {
-      if (state.cart.has(productId)) {
-        state.cart.delete(productId);
-        updateCartDisplay();
-      }
-    }
-
-    productGrid.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-add-to-cart]');
-      if (button) {
-        const card = button.closest('.product-card');
-        const productId = card?.getAttribute('data-id');
-        if (productId) {
-          addToCart(productId);
-        }
-      }
-    });
-
-    cartItemsContainer.addEventListener('click', (event) => {
-      const actionButton = event.target.closest('[data-action]');
-      if (actionButton) {
-        const { action } = actionButton.dataset;
-        const parent = actionButton.closest('.qty-controls');
-        const id = parent?.dataset.id;
-        if (id) {
-          changeQuantity(id, action === 'increment' ? 1 : -1);
-        }
-      }
-
-      const removeButton = event.target.closest('[data-remove]');
-      if (removeButton) {
-        removeFromCart(removeButton.dataset.remove);
-      }
-    });
-
-    document.querySelector('[data-close-cart]').addEventListener('click', closeCart);
-    cartOverlay.addEventListener('click', closeCart);
-
-    cartToggle.addEventListener('click', () => {
-      const isOpen = cartPanel.classList.contains('open');
-      if (isOpen) {
-        closeCart();
-      } else {
-        openCart();
-      }
-    });
-
-    categoryButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        categoryButtons.forEach(btn => {
-          btn.classList.remove('active');
-          btn.setAttribute('aria-selected', 'false');
-        });
-        button.classList.add('active');
-        button.setAttribute('aria-selected', 'true');
-        state.category = button.dataset.category;
-        renderProducts();
-      });
-    });
-
-    searchInput.addEventListener('input', (event) => {
-      state.query = event.target.value.trim();
-      renderProducts();
-    });
-
-    sortSelect.addEventListener('change', (event) => {
-      state.sort = event.target.value;
-      renderProducts();
-    });
-
-    document.querySelector('#newsletter-email').addEventListener('invalid', (event) => {
-      event.target.setCustomValidity('Please enter a valid email to receive launch alerts.');
-    });
-
-    document.querySelector('#newsletter-email').addEventListener('input', (event) => {
-      event.target.setCustomValidity('');
-    });
-
-    document.querySelector('.cta form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const emailInput = event.target.querySelector('input[type="email"]');
-      emailInput.value = '';
-      alert('You are on the list! Look out for the next drop in your inbox.');
-    });
-
-    document.querySelector('#year').textContent = new Date().getFullYear();
-
-    renderProducts();
-    updateCartDisplay();
-  </script>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/i18n.js" defer></script>
+  <script src="/assets/ui.js" defer></script>
 </body>
 </html>
