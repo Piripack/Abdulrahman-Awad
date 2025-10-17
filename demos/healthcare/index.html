@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="emerald">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseCare Clinics — Healthcare Network</title>
+  <meta name="description" content="PulseCare Clinics delivers integrated healthcare services with digital-first patient journeys across the UK.">
+  <meta name="theme-color" content="#059669">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    body { background: radial-gradient(circle at top, rgba(16,185,129,0.12), transparent 55%), var(--surface); }
+    .hero { padding: 6rem 0 4rem; }
+    .hero-grid { display: grid; gap: 3rem; align-items: center; }
+    .hero-copy { display: grid; gap: 1.5rem; max-width: 620px; }
+    .hero-stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .stat-card { border-radius: var(--radius-lg); padding: 1.5rem; background: color-mix(in srgb, var(--surface) 85%, rgba(16,185,129,0.08)); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .stat-card strong { font-size: 2rem; display: block; }
+    .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-muted); font-weight: 600; color: var(--primary); }
+    .grid-2 { display: grid; gap: 2.5rem; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .services-list { display: grid; gap: 1.5rem; }
+    .services-list li { list-style: none; padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); display: grid; gap: .5rem; }
+    .testimonial { border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 2rem; background: color-mix(in srgb, var(--surface) 90%, rgba(16,185,129,0.08)); box-shadow: var(--shadow-sm); }
+    .cta-panel { border-radius: var(--radius-lg); background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(20,184,166,0.18)); padding: 3rem; display: grid; gap: 1.5rem; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header" data-auto-hide="header">
+    <div class="site-header__inner">
+      <a class="back-link" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M11.707 4.293a1 1 0 0 1 0 1.414L8.414 9H16a1 1 0 1 1 0 2H8.414l3.293 3.293a1 1 0 0 1-1.414 1.414l-5-5a1 1 0 0 1 0-1.414l5-5a1 1 0 0 1 1.414 0z"/></svg>
+        Back to portfolio
+      </a>
+      <div class="theme-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle><span aria-hidden="true">🌗</span>Theme</button>
+        <select class="palette-picker" aria-label="Palette" data-palette-picker>
+          <option value="emerald">Emerald</option>
+          <option value="azure">Azure</option>
+        </select>
+        <select class="language-picker" aria-label="Language" data-language-picker>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="pill">Integrated clinics &middot; London, Manchester, Edinburgh</p>
+          <h1 style="font-size:clamp(2.6rem,4.5vw,3.6rem); margin:0;">Compassion-first healthcare with digital ease.</h1>
+          <p style="color:var(--text-muted); font-size:1.1rem;">PulseCare Clinics unites primary, specialist, and virtual care services with unified records, seven-day access, and human support teams.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+            <a class="btn btn-primary" href="mailto:care@pulsecare.co.uk">Refer a patient</a>
+            <a class="btn btn-secondary" href="#services">Explore services</a>
+          </div>
+          <div class="hero-stats">
+            <article class="stat-card">
+              <strong>18</strong>
+              <span>Clinics across the UK with hybrid care teams.</span>
+            </article>
+            <article class="stat-card">
+              <strong>92%</strong>
+              <span>Same-week appointment availability.</span>
+            </article>
+            <article class="stat-card">
+              <strong>4.9/5</strong>
+              <span>Patient satisfaction across 12K+ reviews.</span>
+            </article>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <img src="https://images.unsplash.com/photo-1580281657521-6cd12c7e68c8?auto=format&fit=crop&w=1000&q=80" alt="Healthcare professionals discussing patient plan" style="border-radius:1.75rem; box-shadow:var(--shadow-lg);">
+        </div>
+      </div>
+    </section>
+    <section id="services" class="section" style="padding:4rem 0;">
+      <div class="container grid-2">
+        <div style="display:grid; gap:1.25rem;">
+          <h2 style="margin:0; font-size:2.2rem;">Care pathways built around people.</h2>
+          <p style="color:var(--text-muted); max-width:60ch;">From urgent walk-ins to long-term condition plans, every patient receives a dedicated care coordinator and integrated digital record.</p>
+          <ul class="services-list">
+            <li>
+              <strong>Family medicine</strong>
+              <span style="color:var(--text-muted);">Same-day GP appointments, vaccinations, and lifestyle clinics.</span>
+            </li>
+            <li>
+              <strong>Specialist consultations</strong>
+              <span style="color:var(--text-muted);">Cardiology, dermatology, women’s health, and paediatrics under one roof.</span>
+            </li>
+            <li>
+              <strong>Digital monitoring</strong>
+              <span style="color:var(--text-muted);">Remote diagnostics, health dashboards, and NHS integration.</span>
+            </li>
+          </ul>
+        </div>
+        <div style="display:grid; gap:1.5rem;">
+          <article class="card" data-reveal>
+            <h3 style="margin:0;">Personalised care teams</h3>
+            <p style="color:var(--text-muted);">Dedicated clinicians, wellbeing coaches, and digital triage ensure continuity for every patient journey.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 style="margin:0;">On-site diagnostics</h3>
+            <p style="color:var(--text-muted);">Modern laboratories, imaging, and remote monitoring help clinicians decide faster.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 style="margin:0;">24/7 virtual clinic</h3>
+            <p style="color:var(--text-muted);">Chat, video, and AI-assisted triage are available within the PulseCare app in under 5 minutes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding:4rem 0;">
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <h2 style="margin:0 0 1rem; font-size:2.1rem;">Trusted by enterprises and communities.</h2>
+          <div style="display:grid; gap:1rem; color:var(--text-muted);">
+            <p>We partner with employers to deliver preventative programmes, mental health support, and rapid return-to-work pathways.</p>
+            <p>Our clinics are Care Quality Commission “Outstanding” rated for safety, responsiveness, and leadership.</p>
+          </div>
+        </div>
+        <div class="testimonial">
+          <p style="font-size:1.05rem;">“PulseCare transformed access for our 6,000 employees. Wait times dropped by 63% and staff wellbeing scores increased within a quarter.”</p>
+          <p style="margin:0; font-weight:600;">Holly Green, People Director at Horizon Media</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding:4rem 0;">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2 style="margin:0 0 1rem; font-size:2rem;">Ready to elevate patient experience?</h2>
+            <p style="color:var(--text-muted); max-width:60ch;">Book a tour of our flagship clinic or request a proposal for hybrid care coverage. Our partnerships team will respond within one business day.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="mailto:partnerships@pulsecare.co.uk">Talk to partnerships</a>
+            <a class="btn btn-secondary" href="tel:+442012340000">Call 020 1234 0000</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:space-between; align-items:center;">
+      <p style="margin:0;">&copy; <span id="year"></span> PulseCare Clinics.</p>
+      <div style="display:flex; gap:1rem; font-weight:600;">
+        <a href="mailto:hello@pulsecare.co.uk">Email</a>
+        <a href="tel:+442012340000">Phone</a>
+        <a href="https://wa.me/442012340000">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">↑</button>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script src="/assets/theme.js" defer></script>
+  <script src="/assets/i18n.js" defer></script>
+  <script src="/assets/ui.js" defer></script>
+</body>
+</html>
